@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Grades | दर्शन कम्पास & AI Talent Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🧭 Beyond Grades — दर्शन कम्पास & AI Talent Studio</h1>
+  <p>An AI-Powered Personalized Learning, Talent Discovery & Philosophical Career Exploration Platform | अंकों से आगे प्रतिभा, दर्शन और करियर की खोज</p>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('both', this)">English + हिंदी</button>
+    <button class="lang-btn" onclick="setLang('en', this)">English</button>
+    <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showTab('compass', this)">🧭 दर्शन कम्पास (Compass)</button>
+  <button class="nav-btn" onclick="showTab('studio', this)">🎬 Talent Discovery Studio</button>
+  <button class="nav-btn" onclick="showTab('dilemma', this)">⚖️ Ethical Dilemma Profiler</button>
+  <button class="nav-btn" onclick="showTab('socratic', this)">💬 Socratic Companion</button>
+  <button class="nav-btn" onclick="showTab('roadmap', this)">🚀 30-Day Action Plan</button>
+  <button class="nav-btn" onclick="showTab('dashboard', this)">📊 Insights & SDG</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: PHILOSOPHY COMPASS -->
+  <div id="compass" class="section active">
+    <div class="card">
+      <h2>1. दर्शन कम्पास — Interest-to-Philosophy & Career Mapper</h2>
+      <p class="subtext">अपनी रुचियों (Hobbies), विषय और मूल्यों को चुनें। हमारा AI मॉडल आपकी सोच को भारतीय व पाश्चात्य दर्शन और आधुनिक करियर से जोड़ेगा। (Select 1–3 hobbies)</p>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">आपका विषय / Course (Subject):</label>
+          <input type="text" id="subjectInput" placeholder="जैसे: Philosophy, BA, B.Sc, B.Tech, Commerce..." />
+        </div>
+        <div>
+          <label class="field-label">आपका मुख्य जीवन मूल्य (Core Value):</label>
+          <select id="valueSelect">
+            <option value="truth">सत्य और तर्क (Truth & Logic — न्याय दर्शन / Epistemology)</option>
+            <option value="justice">न्याय और समाज (Justice & Society — नीतिशास्त्र / Ethics)</option>
+            <option value="beauty">सौंदर्य और कला (Beauty & Rasa — नाट्यशास्त्र / Aesthetics)</option>
+            <option value="freedom">स्वतंत्रता और जीवन-अर्थ (Freedom & Meaning — वेदांत / Existentialism)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label">अपनी रुचियाँ चुनें (Select Your Interests / Hobbies):</label>
+      <div class="chips" id="hobbyChips"></div>
+
+      <button class="btn-primary" onclick="generateProfile()">✨ मेरा Philosophy Profile & Career Roadmap देखें</button>
+    </div>
+
+    <div id="compassResult" class="card" style="display:none;"></div>
+  </div>
+
+  <!-- TAB 2: TALENT STUDIO -->
+  <div id="studio" class="section">
+    <div class="card">
+      <h2>🎬 Talent Discovery & AI Feedback Studio</h2>
+      <p class="subtext">अंकों (Grades) से बाहर निकलकर अपनी वास्तविक प्रतिभा दिखाएं! अपना वीडियो/ऑडियो अपलोड करें या लाइव रिकॉर्ड करें और AI से प्रस्तुति व दार्शनिक सुझाव पाएं।</p>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">1. प्रतिभा श्रेणी चुनें (Select Talent Category):</label>
+          <select id="talentCategory">
+            <option value="singing">🎵 गायन (Singing & Vocal Music)</option>
+            <option value="dancing">💃 नृत्य (Dancing & Classical/Modern Movement)</option>
+            <option value="reading">📖 पढ़ना / काव्य पाठ (Reading & Recitation)</option>
+            <option value="speaking">🎤 भाषण देना (Public Speaking & Debate)</option>
+            <option value="creative">🎨 अन्य रचनात्मक कौशल (Art, Acting, Storytelling & Creative Skills)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">2. प्रस्तुति का शीर्षक या विषय (Title / Topic):</label>
+          <input type="text" id="talentTitle" placeholder="जैसे: राग भैरवी, AI और नैतिकता पर भाषण, स्वरचित कविता..." />
+        </div>
+      </div>
+
+      <div class="studio-box">
+        <p class="bold-mb">3. वीडियो/ऑडियो अपलोड करें या सीधे कैमरे से रिकॉर्ड करें:</p>
+        <input type="file" id="mediaUpload" accept="video/*,audio/*" onchange="handleFileUpload(event)" />
+        <br />
+        <button class="btn-outline" id="startRecBtn" onclick="startRecording()">🔴 लाइव कैमरा रिकॉर्डिंग शुरू करें</button>
+        <button class="btn-danger" id="stopRecBtn" onclick="stopRecording()" style="display:none;">⏹️ रिकॉर्डिंग रोकें</button>
+        <p id="recStatus" class="status-text"></p>
+
+        <video id="previewVideo" controls style="display:none;"></video>
+        <audio id="previewAudio" controls style="display:none;"></audio>
+      </div>
+
+      <button class="btn-primary" onclick="analyzeTalent()">✨ AI Performance & Rasa Feedback प्राप्त करें</button>
+
+      <div id="talentResult" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: ETHICAL DILEMMA PROFILER -->
+  <div id="dilemma" class="section">
+    <div class="card">
+      <h2>⚖️ Ethical Dilemma Profiler (नैतिक दुविधा परीक्षण)</h2>
+      <p class="subtext">इन 4 नैतिक स्थितियों पर आपका निर्णय बताता है कि आप किस दार्शनिक परंपरा (Utilitarian, Deontological या Virtue Ethics) से जुड़ते हैं।</p>
+
+      <div class="dilemma-q">
+        <strong>1. AI Hiring Algorithm (AI भर्ती प्रणाली):</strong> एक कंपनी का AI टूल 95% सटीक है, लेकिन वंचित पृष्ठभूमि के छात्रों को कम अंक देता है। आप क्या करेंगे?
+        <label class="dilemma-opt"><input type="radio" name="q1" value="util"> अगर 95% लोगों का भला हो रहा है, तो इसे चलने देंगे और धीरे-धीरे सुधारेंगे।</label>
+        <label class="dilemma-opt"><input type="radio" name="q1" value="deon"> इसे तुरंत रोक देंगे क्योंकि किसी भी एक व्यक्ति के साथ भेदभाव सिद्धांततः गलत है।</label>
+        <label class="dilemma-opt"><input type="radio" name="q1" value="virt"> एक ईमानदार और संवेदनशील लीडर की तरह टीम के साथ न्यायपूर्ण मॉडल बनाएंगे।</label>
+      </div>
+
+      <div class="dilemma-q">
+        <strong>2. Autonomous Car Dilemma (स्वचालित कार दुविधा):</strong> ब्रेक फेल होने पर सीधा जाने से 5 लोग घायल होंगे, मोड़ने पर 1 निर्दोष व्यक्ति। कार को क्या करना चाहिए?
+        <label class="dilemma-opt"><input type="radio" name="q2" value="util"> कार मोड़ देनी चाहिए ताकि 5 जानें बच सकें (अधिकतम लोगों का अधिकतम सुख)।</label>
+        <label class="dilemma-opt"><input type="radio" name="q2" value="deon"> जानबूझकर किसी निर्दोष की ओर कार मोड़ना नैतिक कर्तव्य के विरुद्ध है।</label>
+        <label class="dilemma-opt"><input type="radio" name="q2" value="virt"> कार निर्माता को पहले ही करुणा और सुरक्षा को सर्वोच्च मानकर डिज़ाइन करना चाहिए था।</label>
+      </div>
+
+      <div class="dilemma-q">
+        <strong>3. Exam Cheating Friend (दोस्त की नकल):</strong> आपका करीबी दोस्त परीक्षा में फेल होने के डर से नकल कर रहा है। आप क्या करेंगे?
+        <label class="dilemma-opt"><input type="radio" name="q3" value="util"> सोचेंगे कि शिकायत करने से किसका ज़्यादा नुकसान या फायदा होगा।</label>
+        <label class="dilemma-opt"><input type="radio" name="q3" value="deon"> नियम सबके लिए बराबर हैं; सत्य और ईमानदारी के कर्तव्य का पालन करेंगे।</label>
+        <label class="dilemma-opt"><input type="radio" name="q3" value="virt"> दोस्त को प्यार से समझाएंगे और अगली बार मेहनत करने में उसकी मदद करेंगे।</label>
+      </div>
+
+      <div class="dilemma-q">
+        <strong>4. Viral Misinformation (सोशल मीडिया पर झूठी खबर):</strong> एक खबर समाज में जोश तो भरती है, पर तथ्य पूरी तरह सही नहीं हैं।
+        <label class="dilemma-opt"><input type="radio" name="q4" value="util"> अगर इससे लोगों का मनोबल बढ़ता है तो इसे शेयर करने में हर्ज नहीं।</label>
+        <label class="dilemma-opt"><input type="radio" name="q4" value="deon"> असत्य फैलाना हर स्थिति में गलत है (न्याय का प्रमाण सिद्धांत)।</label>
+        <label class="dilemma-opt"><input type="radio" name="q4" value="virt"> एक विवेकशील नागरिक की तरह पहले सत्य की जाँच करेंगे और सही तथ्य रखेंगे।</label>
+      </div>
+
+      <button class="btn-primary" onclick="evaluateEthics()">🔍 मेरा Ethical Profile देखें</button>
+      <div id="ethicsResult" class="result-box" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: SOCRATIC COMPANION -->
+  <div id="socratic" class="section">
+    <div class="card">
+      <h2>💬 Bilingual Socratic Companion (सुकराती संवाद साथी)</h2>
+      <p class="subtext">सामान्य चैटबॉट सीधे उत्तर देते हैं, लेकिन <strong>Socratic Companion</strong> आपसे सही सवाल पूछकर आपकी अपनी सोच और तर्कशक्ति को जगाता है।</p>
+      
+      <div class="chat-box" id="chatBox">
+        <div class="msg bot">
+          नमस्ते! मैं आपका <strong>Socratic Companion</strong> हूँ। आप अपने करियर, प्रतिभा, या किसी दार्शनिक सवाल (जैसे: "क्या AI सोच सकता है?" या "सफलता क्या है?") के बारे में क्या सोच रहे हैं? लिखिए, और हम मिलकर विचार करेंगे।
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="अपना विचार या सवाल लिखें (हिंदी या English में)..." onkeypress="if(event.key==='Enter') sendChat()" />
+        <button class="btn-primary" onclick="sendChat()">भेजें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: 30-DAY ROADMAP -->
+  <div id="roadmap" class="section">
+    <div class="card">
+      <h2>🚀 30-Day Skill-Gap & Career Action Roadmap</h2>
+      <p class="subtext">अपने पसंदीदा करियर क्षेत्र को चुनें और अगले 30 दिनों का प्रैक्टिकल रोडमैप पाएं:</p>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label">लक्ष्य करियर क्षेत्र चुनें (Target Career Track):</label>
+          <select id="careerTrack" onchange="renderRoadmap()">
+            <option value="ai_ethics">🤖 AI Ethics & Responsible AI Researcher</option>
+            <option value="policy">🏛️ Public Policy, Law & Civil Services (UPSC)</option>
+<option value="ux">🎨 UX Researcher & Design Ethicist</option>
+        <option value="media">🎬 Media Critic, Screenwriter & Content Strategist</option>
+        <option value="edtech">📚 EdTech Curriculum & Learning Designer</option>
+      </select>
+    </div>
+    <div>
+      <label class="field-label">रोज़ाना समय (Daily Commitment):</label>
+      <select id="timeCommit">
+        <option value="30">⏱️ 30 Minutes / Day</option>
+        <option value="60">⏱️ 1 Hour / Day</option>
+        <option value="90">⏱️ 1.5+ Hours / Day</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn-primary" style="margin-top: 1rem;" onclick="generateRoadmap()">📅 30-Day Roadmap बनाएं</button>
+  <div id="roadmapResult" class="result-box" style="display:none;"></div>
+</div>
+</div>
+
+<!-- TAB 6: INSIGHTS & SDG -->
+<div id="dashboard" class="section">
+  <div class="card">
+    <h2>📊 Platform Insights & UN SDG 4 Alignment</h2>
+    <p class="subtext"><strong>Beyond Grades</strong> रटने की शिक्षा से आगे बढ़कर <strong>UN SDG 4 (Quality Education)</strong> और <strong>NEP 2020</strong> के तहत समग्र (Holistic) कौशल विकास को बढ़ावा देता है।</p>
+    <div class="grid-2" style="margin-top: 1rem;">
+      <div class="pathway-card" style="background: #eff6ff; padding: 1rem; border-radius: 10px;">
+        <h4>🎯 UN SDG 4.4 & 4.7 Impact</h4>
+        <p style="font-size: 0.9rem; margin-top: 0.4rem;">छात्रों की रोज़मर्रा की रुचियों (संगीत, गेमिंग, लेखन, सिनेमा) को आलोचनात्मक चिंतन और आधुनिक करियर से जोड़ता है।</p>
+      </div>
+      <div class="pathway-card" style="background: #f0fdf4; padding: 1rem; border-radius: 10px;">
+        <h4>🌐 Bilingual Accessibility</h4>
+        <p style="font-size: 0.9rem; margin-top: 0.4rem;">अंग्रेजी और हिंदी दोनों भाषाओं में उपलब्ध, ताकि ग्रामीण और शहरी दोनों पृष्ठभूमि के छात्र इसका लाभ उठा सकें।</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>Beyond Grades — AI Talent & Philosophy Compass | Developed by Sneha Kumari Shrivastava</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>            
