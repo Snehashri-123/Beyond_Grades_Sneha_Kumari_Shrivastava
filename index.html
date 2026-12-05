@@ -152,8 +152,98 @@
     <footer>Beyond Grades — AI Talent & Philosophy Compass | Developed by Sneha Kumari Shrivastava</footer>
   </div>
 
-  <script>
+ <script>
     const HOBBIES = [
       { title: "🎵 संगीत / गायन (Music & Singing)", concept: "सौंदर्यशास्त्र और भारतीय रस-सिद्धांत (Aesthetics & Natyashastra)", careers: "Music Journalist, Arts Critic, Cultural Policy Researcher, Content Writer", skills: "Critical Listening, Analytical Writing, Cultural Analysis" },
       { title: "✍️ लेखन / कविता (Writing & Poetry)", concept: "भाषा का दर्शन: अर्थ और अभिव्यक्ति (Philosophy of Language)", careers: "Editor, Copywriter, Author, Journalist, Publishing Professional", skills: "Argumentative Writing, Editing, Storytelling" },
       { title: "🎮 गेमिंग (Gaming & Virtual Worlds)", concept: "मन का दर्शन और आभासी नैतिकता (Philosophy of Mind & Ethics)", careers: "Game Narrative Designer, AI Ethics Researcher, UX Researcher", skills: "Ethical Reasoning, User Research, World-building" },
+      { title: "📚 पढ़ना / किताबें (Reading & Literature)", concept: "व्याख्या-शास्त्र और भाष्य परंपरा (Hermeneutics)", careers: "Academic Researcher, Archivist, Teacher, Literary Critic", skills: "Close Reading, Summarising, Research Methods" },
+      { title: "🎬 फ़िल्में / वेब सीरीज़ (Movies & Cinema)", concept: "अस्तित्ववाद और कथा नैतिकता (Existentialism & Film Ethics)", careers: "Film Critic, Screenwriter, OTT Content Analyst, Media Researcher", skills: "Story Analysis, Critical Viewing, Review Writing" },
+      { title: "🗣️ वाद-विवाद / भाषण (Debate & Speaking)", concept: "तर्कशास्त्र और भारतीय वाद-परंपरा (Logic & Vada Tradition)", careers: "Lawyer, Civil Services Aspirant, Policy Analyst, Public Speaker", skills: "Argumentation, Rebuttal, Public Speaking" },
+      { title: "💻 कोडिंग / तकनीक / AI (Coding & Tech)", concept: "तकनीक का दर्शन और AI नीतिशास्त्र (Philosophy of Tech & AI Ethics)", careers: "AI Ethics Researcher, Responsible AI Analyst, Tech Policy Associate", skills: "Ethical Auditing, Data Literacy, Policy Writing" },
+      { title: "🌱 पर्यावरण / प्रकृति (Environment & Nature)", concept: "पर्यावरण नीतिशास्त्र और अहिंसा (Environmental Ethics)", careers: "Sustainability Analyst, NGO Professional, Environmental Journalist", skills: "Impact Assessment, Policy Research, Advocacy" }
+    ];
+
+    const selected = new Set();
+    const chipsBox = document.getElementById("chips-box");
+
+    if (chipsBox) {
+      HOBBIES.forEach((h, i) => {
+        const div = document.createElement("div");
+        div.className = "chip";
+        div.textContent = h.title;
+        div.onclick = () => {
+          if (selected.has(i)) { selected.delete(i); div.classList.remove("selected"); }
+          else { selected.add(i); div.classList.add("selected"); }
+        };
+        chipsBox.appendChild(div);
+      });
+    }
+
+    function openTab(idx, btn) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("p" + idx).classList.add("active");
+    }
+
+    function setLang(mode, btn) {
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function showRoadmap() {
+      const out = document.getElementById("roadmap-output");
+      const subj = document.getElementById("subject").value || "आपका विषय";
+      if (selected.size === 0) {
+        out.innerHTML = `<div class="res-box" style="border-color:#dc2626; color:#991b1b;">⚠️ कृपया ऊपर से कम से कम एक रुचि (Hobby) चुनें!</div>`;
+        return;
+      }
+      let html = `<h3>🎯 ${subj} के लिए आपका व्यक्तिगत Philosophy & Career Roadmap:</h3>`;
+      selected.forEach(i => {
+        const item = HOBBIES[i];
+        html += `
+          <div class="res-box">
+            <h4>${item.title}</h4>
+            <p><strong>📖 जुड़ा हुआ दर्शन (Concept):</strong> ${item.concept}</p>
+            <p><strong>💼 संभावित करियर (Careers):</strong> ${item.careers}</p>
+            <p><strong>🛠️ ज़रूरी कौशल (Skills):</strong> ${item.skills}</p>
+          </div>`;
+      });
+      out.innerHTML = html;
+    }
+
+    function analyzeTalent() {
+      const txt = document.getElementById("talent-input").value.trim();
+      const out = document.getElementById("talent-output");
+      if (!txt) { out.innerHTML = `<div class="res-box">कृपया पहले कुछ पंक्तियाँ लिखें।</div>`; return; }
+      out.innerHTML = `<div class="res-box"><strong>🌟 प्रतिभा विश्लेषण:</strong> आपकी रचना में गहरी संवेदनशीलता और तार्किक स्पष्टता है। यह <em>सौंदर्यशास्त्र (Aesthetics)</em> और <em>भाषा के दर्शन (Philosophy of Language)</em> से मेल खाती है—आप लेखन, संपादन, शोध या संवाद के क्षेत्र में उत्कृष्ट प्रदर्शन कर सकते हैं!</div>`;
+    }
+
+    function checkDilemma() {
+      const val = document.getElementById("dilemma-choice").value;
+      const out = document.getElementById("dilemma-output");
+      const map = {
+        util: "आपकी सोच <strong>उपयोगितावाद (Utilitarianism)</strong> से प्रेरित है, जो अधिकतम लोगों की भलाई को प्राथमिकता देती है।",
+        duty: "आपकी सोच <strong>कांट के कर्तव्यशास्त्र (Deontology)</strong> और गीता के <strong>निष्काम कर्म</strong> से जुड़ती है—जहाँ सिद्धांत और निष्पक्षता सर्वोपरि हैं।",
+        virtue: "आपकी सोच <strong>सद्गुण नीतिशास्त्र (Virtue Ethics)</strong> और भारतीय <strong>लोकसंग्रह</strong> की भावना को दर्शाती है।"
+      };
+      out.innerHTML = `<div class="res-box">${map[val]}</div>`;
+    }
+
+    function sendMessage() {
+      const inp = document.getElementById("chat-msg");
+      const text = inp.value.trim();
+      if (!text) return;
+      const log = document.getElementById("chat-log");
+      log.innerHTML += `<div class="msg user">${text}</div>`;
+      inp.value = "";
+      let reply = "यह एक बहुत विचारणीय प्रश्न है! सुकरात कहते थे कि सही सवाल पूछना ही ज्ञान की पहली सीढ़ी है। इसे अपने दैनिक अनुभव और तर्क की कसौटी पर परख कर देखें।";
+      if (text.includes("कांट") || text.toLowerCase().includes("kant")) reply = "इमैनुएल कांट की नैतिकता कहती है कि कोई भी कार्य केवल परिणाम के लिए नहीं, बल्कि अपने 'कर्तव्य' के कारण सही होना चाहिए—यह भारतीय निष्काम कर्म के काफी करीब है।";
+      if (text.includes("रस") || text.toLowerCase().includes("rasa")) reply = "भरतमुनि के नाट्यशास्त्र का 'रस सिद्धांत' बताता है कि कला और संगीत हमारे भीतर छिपे स्थायी भावों को जगाकर हमें आनंद और संवेदनशीलता से जोड़ते हैं।";
+      log.innerHTML += `<div class="msg bot">${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+  </script>
+</body>
+</html>
