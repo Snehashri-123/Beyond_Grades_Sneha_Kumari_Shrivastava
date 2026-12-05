@@ -1,221 +1,159 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Grades — दर्शन कम्पास & AI Talent Studio</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #1f2937; }
+    .hero { background: linear-gradient(135deg, #3b3689, #4f46e5); color: #fff; text-align: center; padding: 32px 20px; }
+    .hero h1 { margin: 0; font-size: 1.9rem; }
+    .hero p { margin: 8px 0 16px; opacity: 0.9; font-size: 0.95rem; }
+    .lang-group { display: inline-flex; gap: 8px; }
+    .lang-btn { border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #fff; padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    .lang-btn.active { background: #fff; color: #3b3689; }
 
-body {
-  background: #f1f5f9;
-  color: #1e293b;
-  line-height: 1.6;
-}
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px 50px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; background: #fff; padding: 10px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .tab { border: none; background: transparent; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; color: #4b5563; font-size: 0.9rem; }
+    .tab.active { background: #4338ca; color: #fff; }
 
-header {
-  background: linear-gradient(135deg, #312e81, #4f46e5);
-  color: white;
-  padding: 2rem 1.5rem;
-  text-align: center;
-}
+    .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .panel { display: none; }
+    .panel.active { display: block; }
 
-header h1 {
-  font-size: 1.8rem;
-  margin-bottom: 0.4rem;
-}
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; }
 
-header p {
-  font-size: 0.95rem;
-  opacity: 0.9;
-  margin-bottom: 1rem;
-}
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
+    .chip { padding: 8px 14px; border-radius: 20px; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; cursor: pointer; font-size: 0.9rem; font-weight: 500; user-select: none; }
+    .chip.selected { background: #4338ca; color: #fff; border-color: #4338ca; }
 
-.lang-toggle {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
+    .btn-main { background: #4338ca; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn-main:hover { background: #3730a3; }
 
-.lang-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  cursor: pointer;
-  font-weight: 600;
-}
+    .res-box { margin-top: 20px; padding: 16px; border-radius: 10px; background: #f8fafc; border-left: 4px solid #4338ca; }
+    .chat-log { height: 260px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .msg { padding: 8px 12px; border-radius: 8px; margin-bottom: 8px; max-width: 80%; }
+    .msg.bot { background: #e0e7ff; }
+    .msg.user { background: #4338ca; color: #fff; margin-left: auto; }
+    footer { text-align: center; color: #6b7280; font-size: 0.85rem; margin-top: 30px; }
+  </style>
+</head>
+<body>
 
-.lang-btn.active {
-  background: white;
-  color: #312e81;
-}
+  <div class="hero">
+    <h1>🧭 Beyond Grades — दर्शन कम्पास & AI Talent Studio</h1>
+    <p>An AI-Powered Personalized Learning, Talent Discovery & Philosophical Career Exploration Platform | अंकों से आगे प्रतिभा, दर्शन और करियर की खोज</p>
+    <div class="lang-group">
+      <button class="lang-btn active" onclick="setLang('both', this)">English + हिंदी</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
+    </div>
+  </div>
 
-nav {
-  background: white;
-  padding: 0.8rem 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" onclick="openTab(0, this)">🧭 दर्शन कम्पास (Compass)</button>
+      <button class="tab" onclick="openTab(1, this)">🎭 Talent Discovery Studio</button>
+      <button class="tab" onclick="openTab(2, this)">⚖️ Ethical Dilemma Profiler</button>
+      <button class="tab" onclick="openTab(3, this)">💬 Socratic Companion</button>
+      <button class="tab" onclick="openTab(4, this)">📅 30-Day Action Plan</button>
+      <button class="tab" onclick="openTab(5, this)">📊 Insights & SDG</button>
+    </div>
 
-.nav-btn {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  color: #334155;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s;
-}
+    <div class="card">
+      <!-- TAB 1: COMPASS -->
+      <div class="panel active" id="p0">
+        <h2>1. दर्शन कम्पास — Interest-to-Philosophy & Career Mapper</h2>
+        <p>अपनी रुचियों (Hobbies), विषय और मूल्यों को चुनें। हमारा मॉडल आपकी सोच को भारतीय व पाश्चात्य दर्शन और आधुनिक करियर से जोड़ेगा। (Select 1–3 hobbies)</p>
+        
+        <div class="grid">
+          <div>
+            <label>आपका विषय / Course (Subject):</label>
+            <input type="text" id="subject" placeholder="जैसे: Philosophy, BA, B.Sc, B.Tech, Commerce..." />
+          </div>
+          <div>
+            <label>आपका मुख्य जीवन मूल्य (Core Value):</label>
+            <select id="core-value">
+              <option>सत्य और तर्क (Truth & Logic — न्याय दर्शन / Epistemology)</option>
+              <option>नैतिकता और न्याय (Ethics & Justice — नीतिशास्त्र / Dharma)</option>
+              <option>सौंदर्य और कला (Beauty & Art — रस सिद्धांत / Aesthetics)</option>
+              <option>स्वतंत्रता और अस्तित्व (Freedom & Meaning — अस्तित्ववाद / Existentialism)</option>
+            </select>
+          </div>
+        </div>
 
-.nav-btn:hover, .nav-btn.active {
-  background: #4f46e5;
-  color: white;
-  border-color: #4f46e5;
-}
+        <label>अपनी रुचियाँ चुनें (Select Your Interests / Hobbies):</label>
+        <div class="chips" id="chips-box"></div>
 
-.container {
-  max-width: 960px;
-  margin: 1.8rem auto;
-  padding: 0 1rem;
-}
+        <button class="btn-main" onclick="showRoadmap()">✨ मेरा Philosophy Profile & Career Roadmap देखें</button>
+        <div id="roadmap-output"></div>
+      </div>
 
-.section {
-  display: none;
-}
+      <!-- TAB 2: TALENT STUDIO -->
+      <div class="panel" id="p1">
+        <h2>2. 🎭 Talent Discovery Studio</h2>
+        <p>अपनी कोई कविता, विचार, कहानी या भाषण नीचे लिखें और अपनी छिपी प्रतिभा का दार्शनिक विश्लेषण देखें:</p>
+        <textarea id="talent-input" rows="4" placeholder="यहाँ अपनी कविता या विचार लिखें..."></textarea><br><br>
+        <button class="btn-main" onclick="analyzeTalent()">प्रतिभा विश्लेषण करें (Analyze Talent)</button>
+        <div id="talent-output"></div>
+      </div>
 
-.section.active {
-  display: block;
-}
+      <!-- TAB 3: ETHICAL DILEMMA -->
+      <div class="panel" id="p2">
+        <h2>3. ⚖️ Ethical Dilemma Profiler</h2>
+        <p><strong>परिस्थिति:</strong> मान लीजिए एक AI सिस्टम नौकरी के लिए आवेदन छांट रहा है, लेकिन वह एक खास वर्ग के उम्मीदवारों को अनजाने में कम अंक दे रहा है। आप क्या करेंगे?</p>
+        <select id="dilemma-choice">
+          <option value="util">अधिकतम लोगों के लाभ के लिए सिस्टम चलने दूँगा और बाद में सुधार करूँगा (Utilitarianism)</option>
+          <option value="duty">निष्पक्षता और कर्तव्य सबसे ऊपर है—सिस्टम को तुरंत रोककर सुधार करूँगा (Kant's Deontology / निष्काम कर्म)</option>
+          <option value="virtue">पारदर्शिता और संवाद के ज़रिए सभी पक्षों की राय लेकर नया नियम बनाऊँगा (Virtue Ethics / लोकसंग्रह)</option>
+        </select><br><br>
+        <button class="btn-main" onclick="checkDilemma()">मेरी नैतिक शैली जानें</button>
+        <div id="dilemma-output"></div>
+      </div>
 
-.card {
-  background: white;
-  border-radius: 16px;
-  padding: 1.8rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
+      <!-- TAB 4: SOCRATIC COMPANION -->
+      <div class="panel" id="p3">
+        <h2>4. 💬 Socratic Companion (द्विभाषी सीखने का साथी)</h2>
+        <div class="chat-log" id="chat-log">
+          <div class="msg bot">नमस्ते! मैं आपका सुकरात साथी हूँ। दर्शन, नैतिकता या करियर से जुड़ा कोई भी सवाल पूछें (जैसे: 'कांट की नैतिकता' या 'रस सिद्धांत क्या है?')।</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chat-msg" placeholder="अपना सवाल यहाँ लिखें..." onkeypress="if(event.key==='Enter') sendMessage()" />
+          <button class="btn-main" onclick="sendMessage()">भेजें</button>
+        </div>
+      </div>
 
-.card h2 {
-  color: #1e1b4b;
-  margin-bottom: 0.4rem;
-}
+      <!-- TAB 5: 30-DAY PLAN -->
+      <div class="panel" id="p4">
+        <h2>5. 📅 30-Day Action Plan (4-Week Roadmap)</h2>
+        <div class="res-box">
+          <p><strong>हफ़्ता 1 (Week 1 — Foundation):</strong> अपनी चुनी हुई रुचि से जुड़े मुख्य दार्शनिक सिद्धांत (जैसे Aesthetics या Epistemology) के बुनियादी लेख पढ़ें।</p>
+          <p><strong>हफ़्ता 2 (Week 2 — Skill Building):</strong> रोज़ 20 मिनट आलोचनात्मक लेखन (Analytical Writing) और केस-स्टडी का अभ्यास करें।</p>
+          <p><strong>हफ़्ता 3 (Week 3 — Real World):</strong> अपने पसंदीदा करियर क्षेत्र के विशेषज्ञों के काम या शोध पत्रों को समझें।</p>
+          <p><strong>हफ़्ता 4 (Week 4 — Portfolio):</strong> एक छोटा प्रोजेक्ट या 500 शब्दों का निबंध तैयार कर अपने शिक्षक से साझा करें।</p>
+        </div>
+      </div>
 
-.subtext {
-  color: #64748b;
-  font-size: 0.95rem;
-  margin-bottom: 1.4rem;
-}
+      <!-- TAB 6: INSIGHTS & SDG -->
+      <div class="panel" id="p5">
+        <h2>6. 📊 Insights & UN SDG 4 Alignment</h2>
+        <div class="res-box">
+          <p><strong>🎯 UN SDG 4 (Quality Education):</strong> यह प्लेटफ़ॉर्म विद्यार्थियों को रटने की प्रवृत्ति (Grades) से आगे बढ़कर उनकी वास्तविक रुचि, रचनात्मकता और नैतिक सोच के आधार पर करियर चुनने में सक्षम बनाता है।</p>
+          <p><strong>🛡️ ज़िम्मेदार AI (Responsible AI):</strong> यह ऐप आपका कोई भी निजी डेटा सेव नहीं करता और सभी सुझाव केवल शैक्षणिक मार्गदर्शन के लिए हैं।</p>
+        </div>
+      </div>
+    </div>
 
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
-  margin-bottom: 1.2rem;
-}
+    <footer>Beyond Grades — AI Talent & Philosophy Compass | Developed by Sneha Kumari Shrivastava</footer>
+  </div>
 
-.field-label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: #334155;
-}
-
-input[type="text"], select, textarea {
-  width: 100%;
-  padding: 0.7rem 0.9rem;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 0.95rem;
-  background: #fff;
-}
-
-input[type="text"]:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: #4f46e5;
-}
-
-#hobbyChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0.8rem 0 1.4rem 0;
-}
-
-.chip {
-  background: #f1f5f9;
-  border: 1.5px solid #cbd5e1;
-  color: #334155;
-  padding: 0.55rem 1rem;
-  border-radius: 25px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-
-.chip:hover {
-  border-color: #4f46e5;
-  background: #eef2ff;
-}
-
-.chip.selected {
-  background: #4f46e5;
-  color: white;
-  border-color: #4f46e5;
-  font-weight: 600;
-}
-
-.btn-primary {
-  background: #4f46e5;
-  color: white;
-  border: none;
-  padding: 0.8rem 1.6rem;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-primary:hover {
-  background: #4338ca;
-}
-
-.badge {
-  display: inline-block;
-  background: #e0e7ff;
-  color: #3730a3;
-  padding: 0.25rem 0.7rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.chat-box {
-  height: 240px;
-  overflow-y: auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1rem;
-  background: #f8fafc;
-  margin-bottom: 0.8rem;
-}
-
-.chat-input {
-  display: flex;
-  gap: 0.6rem;
-}
-
-footer {
-  text-align: center;
-  padding: 1.5rem;
-  color: #64748b;
-  font-size: 0.85rem;
-}
+  <script>
+    const HOBBIES = [
+      { title: "🎵 संगीत / गायन (Music & Singing)", concept: "सौंदर्यशास्त्र और भारतीय रस-सिद्धांत (Aesthetics & Natyashastra)", careers: "Music Journalist, Arts Critic, Cultural Policy Researcher, Content Writer", skills: "Critical Listening, Analytical Writing, Cultural Analysis" },
+      { title: "✍️ लेखन / कविता (Writing & Poetry)", concept: "भाषा का दर्शन: अर्थ और अभिव्यक्ति (Philosophy of Language)", careers: "Editor, Copywriter, Author, Journalist, Publishing Professional", skills: "Argumentative Writing, Editing, Storytelling" },
+      { title: "🎮 गेमिंग (Gaming & Virtual Worlds)", concept: "मन का दर्शन और आभासी नैतिकता (Philosophy of Mind & Ethics)", careers: "Game Narrative Designer, AI Ethics Researcher, UX Researcher", skills: "Ethical Reasoning, User Research, World-building" },
